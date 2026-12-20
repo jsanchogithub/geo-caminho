@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local</title>
+<style>
+body { font-family: sans-serif; margin: 0; padding: 16px; }
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.galeria img { width: 100%; height: 150px; object-fit: cover; border-radius: 6px; }
+</style>
+</head>
+<body>
+<a href="index.html">&larr; Voltar ao mapa</a>
+<h1 id="titulo">A carregar...</h1>
+<p id="descricao"></p>
+<div class="galeria" id="galeria"></div>
+<script>
+const id = new URLSearchParams(location.search).get('id');
+fetch('dados/locais.json')
+  .then(r => r.json())
+  .then(locais => {
+    const local = locais.find(l => l.id == id);
+    if (!local) { document.getElementById('titulo').textContent = 'Local não encontrado'; return; }
+    document.title = local.nome;
+    document.getElementById('titulo').textContent = local.nome;
+    document.getElementById('descricao').textContent = local.descricao || '';
+    const galeria = document.getElementById('galeria');
+    if (!local.fotos.length) galeria.textContent = 'Ainda sem fotografias.';
+    local.fotos.forEach(f => {
+      const url = 'fotos/' + local.id + '/' + f;
+      galeria.insertAdjacentHTML('beforeend', '<a href="' + url + '" target="_blank"><img src="' + url + '" loading="lazy"></a>');
+    });
+  });
+</script>
+</body>
+</html>
