@@ -1,6 +1,6 @@
 [
   { "id": 1, "nome": "Sé do Porto", "lat": 41.1429, "lon": -8.6111,
-    "descricao": "Ponto de partida do Caminho Português.", "fotos": [] },
+    "descricao": "Ponto de partida do Caminho Português.", "fotos": ["teste.jpg"] },
   { "id": 2, "nome": "Ponte de Lima", "lat": 41.7673, "lon": -8.5839,
     "descricao": "A vila mais antiga de Portugal.", "fotos": [] }
 ]
