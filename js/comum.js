@@ -1,6 +1,15 @@
 // geoCaminho - código comum a todas as páginas: línguas e menu
 
-const LINGUAS = { pt: 'Português', en: 'English', es: 'Español' };
+// Línguas: código mostrado, nome completo e bandeira (código do país na biblioteca flag-icons)
+const LINGUAS = {
+  pt: { codigo: 'PT', nome: 'Português', bandeira: 'pt' },
+  en: { codigo: 'EN', nome: 'English', bandeira: 'gb' },
+  es: { codigo: 'ES', nome: 'Español', bandeira: 'es' }
+};
+
+// Bandeiras: https://github.com/lipis/flag-icons
+document.head.insertAdjacentHTML('beforeend',
+  '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.9.0/css/flag-icons.min.css">');
 
 // Páginas do grupo Geologia no menu (para acrescentar uma página, juntar uma linha aqui)
 const PAGINAS_GEOLOGIA = [
@@ -88,8 +97,12 @@ function mudaLingua(l) {
 }
 
 function criaMenu() {
-  const botoes = Object.keys(LINGUAS).map(l =>
-    '<button type="button" data-lingua="' + l + '"' + (l === LINGUA ? ' class="ativa"' : '') + '>' + LINGUAS[l] + '</button>'
+  const bandeira = l => '<span class="fi fi-' + LINGUAS[l].bandeira + '"></span>';
+
+  const opcoes = Object.keys(LINGUAS).map(l =>
+    '<li><button type="button" role="option" data-lingua="' + l + '" title="' + LINGUAS[l].nome + '"' +
+      (l === LINGUA ? ' class="ativa" aria-selected="true"' : ' aria-selected="false"') + '>' +
+      bandeira(l) + ' ' + LINGUAS[l].codigo + '</button></li>'
   ).join('');
 
   const geologia = PAGINAS_GEOLOGIA.map(p =>
@@ -100,6 +113,11 @@ function criaMenu() {
     '<header class="barra">' +
       '<button type="button" class="botao-menu" id="botaoMenu" aria-label="' + t('menu') + '" aria-expanded="false">&#9776;</button>' +
       '<span class="titulo-app">geoCaminho</span>' +
+      '<div class="seletor-lingua">' +
+        '<button type="button" id="botaoLingua" aria-label="' + t('lingua') + '" aria-haspopup="listbox" aria-expanded="false">' +
+          bandeira(LINGUA) + ' ' + LINGUAS[LINGUA].codigo + ' &#9662;</button>' +
+        '<ul class="lista-linguas" id="listaLinguas" role="listbox" hidden>' + opcoes + '</ul>' +
+      '</div>' +
     '</header>' +
     '<div class="fundo" id="fundoMenu"></div>' +
     '<nav class="gaveta" id="gaveta">' +
@@ -107,8 +125,6 @@ function criaMenu() {
       '<a href="sobre.html">' + t('sobre') + '</a>' +
       '<h2>' + t('geologia') + '</h2>' +
       geologia +
-      '<h2>' + t('lingua') + '</h2>' +
-      '<div class="linguas">' + botoes + '</div>' +
     '</nav>');
 
   const botao = document.getElementById('botaoMenu');
@@ -123,9 +139,22 @@ function criaMenu() {
 
   botao.addEventListener('click', () => abre(!gaveta.classList.contains('aberta')));
   fundo.addEventListener('click', () => abre(false));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') abre(false); });
-  gaveta.querySelectorAll('[data-lingua]').forEach(b =>
+
+  // Lista de línguas
+  const botaoLingua = document.getElementById('botaoLingua');
+  const lista = document.getElementById('listaLinguas');
+
+  function abreLinguas(sim) {
+    lista.hidden = !sim;
+    botaoLingua.setAttribute('aria-expanded', sim ? 'true' : 'false');
+  }
+
+  botaoLingua.addEventListener('click', e => { e.stopPropagation(); abreLinguas(lista.hidden); });
+  lista.querySelectorAll('[data-lingua]').forEach(b =>
     b.addEventListener('click', () => mudaLingua(b.dataset.lingua)));
+  document.addEventListener('click', e => { if (!lista.contains(e.target)) abreLinguas(false); });
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { abre(false); abreLinguas(false); } });
 }
 
 criaMenu();
