@@ -2,11 +2,17 @@
 
 const LINGUAS = { pt: 'Português', en: 'English', es: 'Español' };
 
+// Páginas do grupo Geologia no menu (para acrescentar uma página, juntar uma linha aqui)
+const PAGINAS_GEOLOGIA = [
+  { url: 'eras.html', titulo: { pt: 'Eras Geológicas', en: 'Geological Eras', es: 'Eras Geológicas' } }
+];
+
 const TEXTOS = {
   pt: {
     menu: 'Menu',
     mapa: 'Mapa',
     sobre: 'Sobre o projeto',
+    geologia: 'Geologia',
     lingua: 'Língua',
     verFotos: 'Ver fotografias',
     voltar: 'Voltar ao mapa',
@@ -20,6 +26,7 @@ const TEXTOS = {
     menu: 'Menu',
     mapa: 'Map',
     sobre: 'About the project',
+    geologia: 'Geology',
     lingua: 'Language',
     verFotos: 'View photos',
     voltar: 'Back to the map',
@@ -33,6 +40,7 @@ const TEXTOS = {
     menu: 'Menú',
     mapa: 'Mapa',
     sobre: 'Sobre el proyecto',
+    geologia: 'Geología',
     lingua: 'Idioma',
     verFotos: 'Ver fotografías',
     voltar: 'Volver al mapa',
@@ -84,6 +92,10 @@ function criaMenu() {
     '<button type="button" data-lingua="' + l + '"' + (l === LINGUA ? ' class="ativa"' : '') + '>' + LINGUAS[l] + '</button>'
   ).join('');
 
+  const geologia = PAGINAS_GEOLOGIA.map(p =>
+    '<a href="' + p.url + '">' + traduz(p.titulo) + '</a>'
+  ).join('');
+
   document.body.insertAdjacentHTML('afterbegin',
     '<header class="barra">' +
       '<button type="button" class="botao-menu" id="botaoMenu" aria-label="' + t('menu') + '" aria-expanded="false">&#9776;</button>' +
@@ -93,6 +105,8 @@ function criaMenu() {
     '<nav class="gaveta" id="gaveta">' +
       '<a href="index.html">' + t('mapa') + '</a>' +
       '<a href="sobre.html">' + t('sobre') + '</a>' +
+      '<h2>' + t('geologia') + '</h2>' +
+      geologia +
       '<h2>' + t('lingua') + '</h2>' +
       '<div class="linguas">' + botoes + '</div>' +
     '</nav>');
