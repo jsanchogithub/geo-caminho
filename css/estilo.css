@@ -53,3 +53,21 @@ body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; co
 /* Galeria de fotografias */
 .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
 .galeria img { width: 100%; height: 150px; object-fit: cover; border-radius: 6px; }
+
+/* Textos em várias línguas dentro da página: <div class="traducao" lang="pt"> */
+.traducao { display: none; }
+html[lang="pt"] .traducao[lang="pt"],
+html[lang="en"] .traducao[lang="en"],
+html[lang="es"] .traducao[lang="es"] { display: block; }
+
+/* Tabelas */
+.tabela { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 15px; }
+.tabela th, .tabela td { padding: 6px 8px; border-bottom: 1px solid #ddd; text-align: left; vertical-align: top; }
+.tabela th { background: #f0ebe6; }
+.tabela td.num { text-align: right; white-space: nowrap; }
+.tabela td.era { font-weight: 600; color: #fff; }
+.era-cenozoico { background: #e0a800; }
+.era-mesozoico { background: #3e8e5a; }
+.era-paleozoico { background: #2f6f9f; }
+.era-precambrico { background: #8a4f7d; }
+.nota { font-size: 14px; color: #666; }
