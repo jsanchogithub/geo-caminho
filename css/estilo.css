@@ -1,0 +1,55 @@
+/* geoCaminho - estilos comuns */
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; height: 100%; }
+
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #222; }
+
+/* Barra de cima */
+.barra {
+  position: fixed; top: 0; left: 0; right: 0; height: 48px;
+  display: flex; align-items: center; gap: 8px; padding: 0 8px;
+  background: #5b4636; color: #fff; z-index: 1000;
+}
+.titulo-app { font-size: 18px; font-weight: 600; }
+.botao-menu {
+  width: 40px; height: 40px; border: 0; background: none;
+  color: #fff; font-size: 26px; line-height: 1; cursor: pointer;
+}
+
+/* Menu lateral */
+.fundo {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0, 0, 0, 0.4); z-index: 1001;
+}
+.fundo.aberto { display: block; }
+.gaveta {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: 260px; max-width: 80vw; padding: 16px;
+  display: flex; flex-direction: column; gap: 4px;
+  background: #fff;
+  transform: translateX(-100%); transition: transform 0.2s;
+  z-index: 1002;
+}
+.gaveta.aberta { transform: none; box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3); }
+.gaveta a { padding: 12px 8px; color: #333; text-decoration: none; border-radius: 6px; }
+.gaveta a:hover { background: #f0ebe6; }
+.gaveta h2 { margin: 16px 8px 4px; font-size: 13px; text-transform: uppercase; color: #888; }
+.linguas { display: flex; flex-direction: column; gap: 6px; padding: 0 8px; }
+.linguas button {
+  padding: 8px; border: 1px solid #ccc; border-radius: 6px;
+  background: #fff; text-align: left; font-size: 15px; cursor: pointer;
+}
+.linguas button.ativa { background: #5b4636; border-color: #5b4636; color: #fff; }
+
+/* Mapa (ocupa o resto do ecrã) */
+#mapa { position: absolute; top: 48px; left: 0; right: 0; bottom: 0; }
+
+/* Páginas de texto */
+.conteudo { max-width: 900px; margin: 0 auto; padding: 64px 16px 16px; }
+.conteudo a { color: #5b4636; }
+
+/* Galeria de fotografias */
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.galeria img { width: 100%; height: 150px; object-fit: cover; border-radius: 6px; }
