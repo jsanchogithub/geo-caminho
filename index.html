@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Geo Caminho</title>
+<title>geoCaminho</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<style> html, body, #mapa { height: 100%; margin: 0; } </style>
+<link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
+<script src="js/comum.js"></script>
 <div id="mapa"></div>
 <script>
 const mapa = L.map('mapa').setView([41.5, -8.6], 8);
@@ -23,12 +24,11 @@ fetch('dados/locais.json')
     const pontos = [];
     locais.forEach(l => {
       L.marker([l.lat, l.lon]).addTo(mapa)
-        .bindPopup('<b>' + l.nome + '</b><br><a href="local.html?id=' + l.id + '">Ver fotografias</a>');
+        .bindPopup('<b>' + traduz(l.nome) + '</b><br><a href="local.html?id=' + l.id + '">' + t('verFotos') + '</a>');
       pontos.push([l.lat, l.lon]);
     });
     if (pontos.length) mapa.fitBounds(pontos, { padding: [40, 40] });
   });
 </script>
-
 </body>
 </html>
