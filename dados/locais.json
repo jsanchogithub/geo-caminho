@@ -1,6 +1,18 @@
 [
-  { "id": 1, "nome": "Sé do Porto", "lat": 41.1429, "lon": -8.6111,
-    "descricao": "Ponto de partida do Caminho Português.", "fotos": ["teste.jpg"] },
-  { "id": 2, "nome": "Ponte de Lima", "lat": 41.7673, "lon": -8.5839,
-    "descricao": "A vila mais antiga de Portugal.", "fotos": [] }
+  { "id": 1, "lat": 41.1429, "lon": -8.6111,
+    "nome": { "pt": "Sé do Porto", "en": "Porto Cathedral", "es": "Catedral de Oporto" },
+    "descricao": {
+      "pt": "Ponto de partida do Caminho Português.",
+      "en": "Starting point of the Portuguese Way.",
+      "es": "Punto de partida del Camino Portugués."
+    },
+    "fotos": ["teste.jpg"] },
+  { "id": 2, "lat": 41.7673, "lon": -8.5839,
+    "nome": { "pt": "Ponte de Lima", "en": "Ponte de Lima", "es": "Ponte de Lima" },
+    "descricao": {
+      "pt": "A vila mais antiga de Portugal.",
+      "en": "The oldest town in Portugal.",
+      "es": "La villa más antigua de Portugal."
+    },
+    "fotos": [] }
 ]
