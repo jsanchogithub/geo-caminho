@@ -3,33 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Local</title>
-<style>
-body { font-family: sans-serif; margin: 0; padding: 16px; }
-.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
-.galeria img { width: 100%; height: 150px; object-fit: cover; border-radius: 6px; }
-</style>
+<title>geoCaminho</title>
+<link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-<a href="index.html">&larr; Voltar ao mapa</a>
-<h1 id="titulo">A carregar...</h1>
+<script src="js/comum.js"></script>
+<main class="conteudo">
+<a href="index.html" id="voltar"></a>
+<h1 id="titulo"></h1>
 <p id="descricao"></p>
 <div class="galeria" id="galeria"></div>
+</main>
 <script>
+document.getElementById('voltar').textContent = '\u2190 ' + t('voltar');
+document.getElementById('titulo').textContent = t('carregar');
+
 const id = new URLSearchParams(location.search).get('id');
 fetch('dados/locais.json')
   .then(r => r.json())
   .then(locais => {
     const local = locais.find(l => l.id == id);
-    if (!local) { document.getElementById('titulo').textContent = 'Local não encontrado'; return; }
-    document.title = local.nome;
-    document.getElementById('titulo').textContent = local.nome;
-    document.getElementById('descricao').textContent = local.descricao || '';
+    if (!local) { document.getElementById('titulo').textContent = t('naoEncontrado'); return; }
+    const nome = traduz(local.nome);
+    document.title = nome + ' - geoCaminho';
+    document.getElementById('titulo').textContent = nome;
+    document.getElementById('descricao').textContent = traduz(local.descricao);
     const galeria = document.getElementById('galeria');
-    if (!local.fotos.length) galeria.textContent = 'Ainda sem fotografias.';
-    local.fotos.forEach(f => {
+    if (!local.fotos || !local.fotos.length) galeria.textContent = t('semFotos');
+    (local.fotos || []).forEach(f => {
       const url = 'fotos/' + local.id + '/' + f;
-      galeria.insertAdjacentHTML('beforeend', '<a href="' + url + '" target="_blank"><img src="' + url + '" loading="lazy"></a>');
+      galeria.insertAdjacentHTML('beforeend', '<a href="' + url + '" target="_blank"><img src="' + url + '" alt="' + nome + '" loading="lazy"></a>');
     });
   });
 </script>
