@@ -62,7 +62,8 @@ fetch('dados/locais.json')
         html += '<tr><th>' + esc(t(f.campo)) + '</th><td>' + esc(traduz(f)) + '</td></tr>';
       });
       if (local.caminho) {
-        const txt = t('distanciaTexto')
+        const chave = local.caminho.distancia_km < 0.2 ? 'juntoCaminhoTexto' : 'distanciaTexto';
+        const txt = t(chave)
           .replace('{d}', numero(local.caminho.distancia_km))
           .replace('{a}', numero(local.caminho.a_pe_km))
           .replace('{k}', numero(local.caminho.km));
