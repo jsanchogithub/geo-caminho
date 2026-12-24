@@ -101,9 +101,15 @@ fetch('dados/locais.json')
     blocoFotos.innerHTML = '<h2>' + t('fotografias') + '</h2><div class="galeria" id="galeria"></div>';
     const galeria = document.getElementById('galeria');
     if (!local.fotos || !local.fotos.length) galeria.textContent = t('semFotos');
+    // Cada foto pode ser só o nome do ficheiro ("foto.jpg")
+    // ou { "ficheiro": "foto.jpg", "legenda": { "pt": "...", "en": "...", "es": "..." } }
     (local.fotos || []).forEach(f => {
-      const url = 'fotos/' + local.id + '/' + f;
-      galeria.insertAdjacentHTML('beforeend', '<a href="' + url + '" target="_blank"><img src="' + url + '" alt="' + esc(nome) + '" loading="lazy"></a>');
+      const ficheiro = typeof f === 'string' ? f : f.ficheiro;
+      const legenda = typeof f === 'string' ? '' : traduz(f.legenda);
+      const url = 'fotos/' + local.id + '/' + ficheiro;
+      galeria.insertAdjacentHTML('beforeend',
+        '<figure><a href="' + url + '" target="_blank"><img src="' + url + '" alt="' + esc(legenda || nome) + '" loading="lazy"></a>' +
+        (legenda ? '<figcaption>' + esc(legenda) + '</figcaption>' : '') + '</figure>');
     });
 
     // Fontes
