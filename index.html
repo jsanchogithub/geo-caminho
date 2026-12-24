@@ -62,7 +62,73 @@ const locais = fetch('dados/locais.json')
 
 Promise.allSettled([caminho, locais]).then(() => {
   if (limites.isValid()) mapa.fitBounds(limites, { padding: [30, 30] });
+  iniciaPosicao();
 });
+
+// ===== Posição do peregrino =====
+// Só é mostrada se estiver dentro da zona do mapa (caminho e locais, com uma margem de ~10 km).
+let marcaPosicao = null, circuloPrecisao = null, ultimaPosicao = null, houveLeitura = false;
+
+function zonaDoMapa() {
+  return limites.isValid() ? limites.pad(0.1) : null;
+}
+
+function atualizaPosicao(pos) {
+  houveLeitura = true;
+  const ll = L.latLng(pos.coords.latitude, pos.coords.longitude);
+  const zona = zonaDoMapa();
+  if (zona && !zona.contains(ll)) {
+    ultimaPosicao = null;
+    if (marcaPosicao) { mapa.removeLayer(marcaPosicao); mapa.removeLayer(circuloPrecisao); marcaPosicao = null; }
+    return;
+  }
+  ultimaPosicao = ll;
+  const precisao = Math.min(pos.coords.accuracy, 2000);
+  if (!marcaPosicao) {
+    circuloPrecisao = L.circle(ll, { radius: precisao, color: '#1a73e8', weight: 1, fillOpacity: 0.12, interactive: false }).addTo(mapa);
+    marcaPosicao = L.marker(ll, {
+      icon: L.divIcon({ className: '', html: '<div class="ponto-posicao"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }),
+      zIndexOffset: 1000, title: t('estaAqui')
+    }).addTo(mapa).bindTooltip(t('estaAqui'));
+  } else {
+    marcaPosicao.setLatLng(ll);
+    circuloPrecisao.setLatLng(ll).setRadius(precisao);
+  }
+  botaoPosicao.classList.add('ativo');
+}
+
+function iniciaPosicao() {
+  if (!navigator.geolocation) return;
+  navigator.geolocation.watchPosition(atualizaPosicao, () => {}, { enableHighAccuracy: true, maximumAge: 30000, timeout: 30000 });
+}
+
+// Botão para centrar o mapa na posição
+const ControloPosicao = L.Control.extend({
+  options: { position: 'bottomright' },
+  onAdd: function () {
+    const b = L.DomUtil.create('button', 'botao-posicao');
+    b.type = 'button';
+    b.title = t('minhaPosicao');
+    b.setAttribute('aria-label', t('minhaPosicao'));
+    b.innerHTML = '&#9678;';
+    L.DomEvent.disableClickPropagation(b);
+    L.DomEvent.on(b, 'click', centraNaPosicao);
+    return b;
+  }
+});
+const controloPosicao = new ControloPosicao().addTo(mapa);
+const botaoPosicao = controloPosicao.getContainer();
+
+function centraNaPosicao() {
+  if (ultimaPosicao) { mapa.setView(ultimaPosicao, Math.max(mapa.getZoom(), 15)); return; }
+  if (houveLeitura) { aviso(t('foraDaZona')); return; }
+  if (!navigator.geolocation) { aviso(t('semLocalizacao')); return; }
+  navigator.geolocation.getCurrentPosition(pos => {
+    atualizaPosicao(pos);
+    if (ultimaPosicao) mapa.setView(ultimaPosicao, Math.max(mapa.getZoom(), 15));
+    else aviso(t('foraDaZona'));
+  }, () => aviso(t('semLocalizacao')), { enableHighAccuracy: true, timeout: 15000 });
+}
 </script>
 </body>
 </html>
