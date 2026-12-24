@@ -139,3 +139,20 @@ html[lang="es"] .traducao[lang="es"] { display: block; }
 .agradecimento { margin: 24px 0; padding: 20px; background: #eef6ea; border-radius: 8px; font-size: 18px; text-align: center; }
 button.botao { border: 0; cursor: pointer; font-size: 16px; }
 button.botao:disabled { opacity: 0.6; cursor: default; }
+
+/* Posição do peregrino no mapa */
+.ponto-posicao {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: #1a73e8; border: 3px solid #fff; box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+}
+.botao-posicao {
+  width: 44px; height: 44px; border: 0; border-radius: 6px; background: #fff;
+  font-size: 22px; line-height: 44px; text-align: center; cursor: pointer;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
+}
+.botao-posicao.ativo { color: #1a73e8; }
+.aviso-rapido {
+  position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%); z-index: 1500;
+  max-width: 90vw; padding: 10px 16px; border-radius: 8px;
+  background: rgba(40, 30, 22, 0.92); color: #fff; font-size: 15px; text-align: center;
+}
