@@ -40,12 +40,14 @@ const caminho = fetch('dados/caminho-costa.geojson')
     L.geoJSON(dados, { interactive: false, style: { color: '#5b4636', weight: 7, opacity: 0.8 } }).addTo(mapa);
     const linha = L.geoJSON(dados, { interactive: false, style: { color: '#f5c400', weight: 4, opacity: 1 } }).addTo(mapa);
     limites.extend(linha.getBounds());
+    preparaCaminho(dados.features[0].geometry.coordinates);
   });
 
 // Locais: os de geologia usam o marcador próprio, os outros o marcador normal
 const locais = fetch('dados/locais.json')
   .then(r => r.json())
   .then(locais => {
+    listaLocais = locais;
     locais.forEach(l => {
       if (l.tipo === 'geologia') {
         // Marcador de geologia: um toque abre logo a página do local
@@ -62,8 +64,80 @@ const locais = fetch('dados/locais.json')
 
 Promise.allSettled([caminho, locais]).then(() => {
   if (limites.isValid()) mapa.fitBounds(limites, { padding: [30, 30] });
+  calculaKmLocais();
   iniciaPosicao();
 });
+
+// ===== Distâncias ao longo do caminho (de sul para norte, a partir da Sé) =====
+let pontosCaminho = [], kmCaminho = [], listaLocais = [];
+
+// Distância em km entre dois pontos [lat, lon] (aproximação plana, suficiente para distâncias curtas)
+function distKm(a, b) {
+  const la = (a[0] + b[0]) / 2 * Math.PI / 180;
+  const dx = (b[1] - a[1]) * 111.32 * Math.cos(la), dy = (b[0] - a[0]) * 110.54;
+  return Math.hypot(dx, dy);
+}
+
+function preparaCaminho(coords) {
+  pontosCaminho = coords.map(c => [c[1], c[0]]);
+  kmCaminho = [0];
+  for (let i = 1; i < pontosCaminho.length; i++) kmCaminho.push(kmCaminho[i - 1] + distKm(pontosCaminho[i - 1], pontosCaminho[i]));
+}
+
+// Em que km do caminho fica o ponto mais próximo de p
+function kmNoCaminho(p) {
+  let melhor = { d: Infinity, km: 0 };
+  for (let i = 1; i < pontosCaminho.length; i++) {
+    const a = pontosCaminho[i - 1], b = pontosCaminho[i];
+    const cos = Math.cos(a[0] * Math.PI / 180);
+    const bx = (b[1] - a[1]) * cos, by = b[0] - a[0], px = (p[1] - a[1]) * cos, py = p[0] - a[0];
+    const L2 = bx * bx + by * by;
+    const u = L2 ? Math.max(0, Math.min(1, (px * bx + py * by) / L2)) : 0;
+    const q = [a[0] + u * (b[0] - a[0]), a[1] + u * (b[1] - a[1])];
+    const d = distKm(p, q);
+    if (d < melhor.d) melhor = { d: d, km: kmCaminho[i - 1] + u * (kmCaminho[i] - kmCaminho[i - 1]) };
+  }
+  return melhor;
+}
+
+// Cada local de geologia fica com o km do caminho onde começa o desvio
+function calculaKmLocais() {
+  if (!pontosCaminho.length) return;
+  listaLocais.forEach(l => {
+    if (l.tipo !== 'geologia') return;
+    const ponto = l.caminho && l.caminho.ponto ? l.caminho.ponto : [l.lat, l.lon];
+    l.kmCalculado = kmNoCaminho(ponto).km;
+  });
+}
+
+// Painel com o próximo local para norte
+function atualizaProximo(ll) {
+  let painel = document.getElementById('painelProximo');
+  if (!ll || !pontosCaminho.length) { if (painel) painel.remove(); return; }
+  const kmAtual = kmNoCaminho([ll.lat, ll.lng]).km;
+  const seguintes = listaLocais
+    .filter(l => l.tipo === 'geologia' && l.kmCalculado !== undefined && l.kmCalculado > kmAtual)
+    .sort((a, b) => a.kmCalculado - b.kmCalculado);
+  if (!painel) {
+    document.body.insertAdjacentHTML('beforeend', '<a class="painel-proximo" id="painelProximo"></a>');
+    painel = document.getElementById('painelProximo');
+  }
+  if (!seguintes.length) {
+    painel.removeAttribute('href');
+    painel.textContent = t('semMaisLocais');
+    return;
+  }
+  const l = seguintes[0];
+  const kmFalta = Math.round((l.kmCalculado - kmAtual) * 10) / 10;
+  let dist = t('pelocaminho').replace('{d}', numero(kmFalta));
+  if (l.caminho && l.caminho.a_pe_km) dist += ' ' + t('maisDesvio').replace('{a}', numero(l.caminho.a_pe_km));
+  painel.href = 'local.html?id=' + l.id;
+  painel.innerHTML = '<img src="img/marcador-geo.svg" alt="">' +
+    '<span><span class="titulo-proximo"></span><br><span class="nome-proximo"></span><br><span class="dist-proximo"></span></span>';
+  painel.querySelector('.titulo-proximo').textContent = t('proximoLocal');
+  painel.querySelector('.nome-proximo').textContent = traduz(l.nome);
+  painel.querySelector('.dist-proximo').textContent = dist;
+}
 
 // ===== Posição do peregrino =====
 // Só é mostrada se estiver dentro da zona do mapa (caminho e locais, com uma margem de ~10 km).
@@ -80,9 +154,11 @@ function atualizaPosicao(pos) {
   if (zona && !zona.contains(ll)) {
     ultimaPosicao = null;
     if (marcaPosicao) { mapa.removeLayer(marcaPosicao); mapa.removeLayer(circuloPrecisao); marcaPosicao = null; }
+    atualizaProximo(null);
     return;
   }
   ultimaPosicao = ll;
+  atualizaProximo(ll);
   const precisao = Math.min(pos.coords.accuracy, 2000);
   if (!marcaPosicao) {
     circuloPrecisao = L.circle(ll, { radius: precisao, color: '#1a73e8', weight: 1, fillOpacity: 0.12, interactive: false }).addTo(mapa);
