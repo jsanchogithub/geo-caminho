@@ -103,3 +103,20 @@ html[lang="es"] .traducao[lang="es"] { display: block; }
 .botao.secundario { background: #fff; color: #5b4636 !important; border: 1px solid #5b4636; }
 .aviso { margin: 20px 0; padding: 12px 14px; background: #fff6dc; border-left: 4px solid #d9a441; border-radius: 4px; }
 .fontes { padding-left: 20px; font-size: 14px; }
+
+/* Partilhar */
+.gaveta hr { border: 0; border-top: 1px solid #e5ded6; margin: 12px 0 4px; width: 100%; }
+.janela-fundo {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 2000;
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.janela { background: #fff; border-radius: 10px; padding: 18px; width: 100%; max-width: 320px; }
+.janela h2 { margin: 0 0 12px; font-size: 18px; color: #5b4636; }
+.botao-partilha {
+  display: block; width: 100%; margin: 6px 0; padding: 10px 12px;
+  border: 1px solid #5b4636; border-radius: 6px; background: #fff;
+  color: #5b4636; font-size: 15px; text-align: left; text-decoration: none; cursor: pointer;
+}
+.botao-partilha:hover { background: #f0ebe6; }
+.janela .fechar { margin-top: 10px; padding: 8px 12px; border: 0; background: none; color: #666; font-size: 15px; cursor: pointer; }
+.partilhar-local { margin: 4px 0 8px; border: 1px solid #5b4636; cursor: pointer; }
