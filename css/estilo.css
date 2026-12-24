@@ -67,7 +67,9 @@ body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; co
 
 /* Galeria de fotografias */
 .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
-.galeria img { width: 100%; height: 150px; object-fit: cover; border-radius: 6px; }
+.galeria img { width: 100%; height: 150px; object-fit: cover; border-radius: 6px; display: block; }
+.galeria figure { margin: 0; }
+.galeria figcaption { font-size: 13px; color: #555; line-height: 1.35; margin-top: 4px; }
 
 /* Textos em várias línguas dentro da página: <div class="traducao" lang="pt"> */
 .traducao { display: none; }
