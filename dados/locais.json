@@ -100,7 +100,24 @@
         "url": "https://core.ac.uk/download/61899588.pdf"
       }
     ],
-    "fotos": []
+    "fotos": [
+      {
+        "ficheiro": "teste-ingle1.jpg",
+        "legenda": {
+          "pt": "Legenda para a foto 1 (texto de teste)",
+          "en": "Caption for photo 1 (test text)",
+          "es": "Leyenda para la foto 1 (texto de prueba)"
+        }
+      },
+      {
+        "ficheiro": "teste-ingle2.jpg",
+        "legenda": {
+          "pt": "Legenda para a foto 2 (texto de teste)",
+          "en": "Caption for photo 2 (test text)",
+          "es": "Leyenda para la foto 2 (texto de prueba)"
+        }
+      }
+    ]
   },
   {
     "id": 2,
