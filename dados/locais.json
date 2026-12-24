@@ -7,12 +7,73 @@
       "es": "Punto de partida del Camino Portugués."
     },
     "fotos": ["teste.jpg"] },
-  { "id": 2, "lat": 41.7673, "lon": -8.5839,
-    "nome": { "pt": "Ponte de Lima", "en": "Ponte de Lima", "es": "Ponte de Lima" },
+
+  { "id": 2, "tipo": "geologia", "lat": 41.79109, "lon": -8.87053,
+    "nome": { "pt": "Pavimentos Graníticos da Gatenha", "en": "Gatenha Granite Pavements", "es": "Pavimentos Graníticos de Gatenha" },
     "descricao": {
-      "pt": "A vila mais antiga de Portugal.",
-      "en": "The oldest town in Portugal.",
-      "es": "La villa más antigua de Portugal."
+      "pt": "Plataformas de granito talhadas pelo mar na costa de Afife, com filões de pegmatito ricos em minerais raros e restos de uma praia com cerca de 125 mil anos.",
+      "en": "Granite platforms carved by the sea on the Afife coast, with pegmatite veins rich in rare minerals and remains of a beach about 125,000 years old.",
+      "es": "Plataformas de granito talladas por el mar en la costa de Afife, con filones de pegmatita ricos en minerales raros y restos de una playa de unos 125 000 años."
     },
+    "caminho": { "km": 97, "distancia_km": 1.6, "a_pe_km": 2, "ponto": [41.78805, -8.85215] },
+    "ficha": [
+      { "campo": "classificacao",
+        "pt": "Monumento Natural Local, Geoparque Litoral de Viana do Castelo",
+        "en": "Local Natural Monument, Viana do Castelo Coastal Geopark",
+        "es": "Monumento Natural Local, Geoparque Litoral de Viana do Castelo" },
+      { "campo": "localizacao",
+        "pt": "Costa de Afife, entre a Gelfa (norte) e as praias de Afife (sul), Viana do Castelo",
+        "en": "Afife coast, between Gelfa (north) and the Afife beaches (south), Viana do Castelo",
+        "es": "Costa de Afife, entre Gelfa (norte) y las playas de Afife (sur), Viana do Castelo" },
+      { "campo": "area",
+        "pt": "Cerca de 27 ha, ao longo de uns 500 m de costa",
+        "en": "About 27 ha, along some 500 m of coast",
+        "es": "Unas 27 ha, a lo largo de unos 500 m de costa" },
+      { "campo": "rochas",
+        "pt": "Granito do maciço de Santa Luzia, cortado por filões de pegmatito; conglomerados e areias de uma praia antiga",
+        "en": "Granite of the Santa Luzia massif, cut by pegmatite veins; conglomerates and sands of an ancient beach",
+        "es": "Granito del macizo de Santa Luzia, cortado por filones de pegmatita; conglomerados y arenas de una playa antigua" },
+      { "campo": "minerais",
+        "pt": "Quartzo, feldspato potássico, albite, lepidolite, berilo, turmalina e hiddenite (uma piroxena verde rara)",
+        "en": "Quartz, potassium feldspar, albite, lepidolite, beryl, tourmaline and hiddenite (a rare green pyroxene)",
+        "es": "Cuarzo, feldespato potásico, albita, lepidolita, berilo, turmalina e hiddenita (un piroxeno verde raro)" },
+      { "campo": "idade",
+        "pt": "Granito: Paleozoico (orogenia varisca). Depósitos de praia: último interglaciar (Eemiano), há cerca de 125 mil anos",
+        "en": "Granite: Paleozoic (Variscan orogeny). Beach deposits: last interglacial (Eemian), about 125,000 years ago",
+        "es": "Granito: Paleozoico (orogenia varisca). Depósitos de playa: último interglaciar (Eemiense), hace unos 125 000 años" },
+      { "campo": "formas",
+        "pt": "Plataformas costeiras de abrasão, pavimentos graníticos e blocos em bola",
+        "en": "Wave-cut coastal platforms, granite pavements and rounded boulders",
+        "es": "Plataformas costeras de abrasión, pavimentos graníticos y bolos" }
+    ],
+    "texto": {
+      "pt": [
+        "O granito formou-se a vários quilómetros de profundidade, quando o magma arrefeceu lentamente durante a formação da cadeia varisca. Milhões de anos de erosão trouxeram-no à superfície, e hoje o mar vai aplanando-o, criando as plataformas que se veem na maré vazia.",
+        "Aqui pode ver-se, num espaço pequeno, toda a evolução de uma superfície de granito: as fraturas alargam-se, a rocha altera-se à volta dos blocos e estes vão ficando soltos e arredondados, até restar uma paisagem de blocos em bola.",
+        "O granito está cortado por filões de pegmatito, uma rocha com cristais muito grandes que se forma nas últimas fases do arrefecimento do magma. Os pegmatitos da Gatenha são ricos em lítio e têm minerais pouco comuns, como a hiddenite, uma variedade verde com potencial como gema.",
+        "É também o único troço da costa de Viana a norte do rio Lima onde se conservam os conglomerados e areias de uma praia do último interglaciar, quando o clima era um pouco mais quente do que hoje e o mar estava ligeiramente mais alto. Existem ainda pavimentos feitos pelo homem, de época pré-romana."
+      ],
+      "en": [
+        "The granite formed several kilometres underground, as magma cooled slowly while the Variscan mountain chain was being built. Millions of years of erosion brought it to the surface, and today the sea keeps flattening it, creating the platforms you can see at low tide.",
+        "In a small area you can follow the whole evolution of a granite surface: fractures widen, the rock weathers around the blocks, and these become loose and rounded until only a landscape of boulders remains.",
+        "The granite is cut by pegmatite veins, a rock with very large crystals that forms in the last stages of magma cooling. The Gatenha pegmatites are rich in lithium and contain unusual minerals such as hiddenite, a green variety with potential as a gemstone.",
+        "It is also the only stretch of the Viana coast north of the river Lima that preserves the conglomerates and sands of a beach from the last interglacial, when the climate was slightly warmer than today and the sea a little higher. There are also man-made pavements from pre-Roman times."
+      ],
+      "es": [
+        "El granito se formó a varios kilómetros de profundidad, cuando el magma se enfrió lentamente durante la formación de la cordillera varisca. Millones de años de erosión lo llevaron a la superficie, y hoy el mar lo va aplanando, creando las plataformas que se ven con la marea baja.",
+        "Aquí se puede ver, en poco espacio, toda la evolución de una superficie de granito: las fracturas se ensanchan, la roca se altera alrededor de los bloques y estos se van soltando y redondeando, hasta quedar un paisaje de bolos.",
+        "El granito está cortado por filones de pegmatita, una roca con cristales muy grandes que se forma en las últimas fases del enfriamiento del magma. Las pegmatitas de Gatenha son ricas en litio y tienen minerales poco comunes, como la hiddenita, una variedad verde con potencial como gema.",
+        "Es además el único tramo de la costa de Viana al norte del río Limia donde se conservan los conglomerados y arenas de una playa del último interglaciar, cuando el clima era algo más cálido que hoy y el mar estaba un poco más alto. Hay también pavimentos hechos por el hombre, de época prerromana."
+      ]
+    },
+    "conselhos": {
+      "pt": "Visite na maré vazia e com mar calmo: as rochas molhadas escorregam e as ondas podem surpreender. É uma área protegida: observe e fotografe, mas não recolha rochas nem minerais.",
+      "en": "Visit at low tide and with a calm sea: wet rocks are slippery and waves can surprise you. It is a protected area: look and take photos, but do not collect rocks or minerals.",
+      "es": "Visítelo con marea baja y mar en calma: las rocas mojadas resbalan y las olas pueden sorprender. Es un área protegida: observe y fotografíe, pero no recoja rocas ni minerales."
+    },
+    "fontes": [
+      { "nome": "Geoparque Litoral de Viana do Castelo – Pavimentos Graníticos da Gatenha", "url": "https://geoparquelitoralviana.pt/en/explore/pavimentos-graniticos-da-gatenha/" },
+      { "nome": "Câmara Municipal de Viana do Castelo – Memória descritiva dos geossítios", "url": "https://www.cm-viana-castelo.pt/wp-content/uploads/2023/01/memoria_descritiva_2_fase.pdf" }
+    ],
     "fotos": [] }
 ]
