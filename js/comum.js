@@ -71,6 +71,10 @@ const TEXTOS = {
     estaAqui: 'Está aqui',
     foraDaZona: 'Está fora da zona do caminho apresentada no mapa.',
     semLocalizacao: 'Não foi possível obter a sua localização. Verifique se a localização está ativa e autorizada para este site.',
+    proximoLocal: 'Próximo local',
+    pelocaminho: '{d} km pelo caminho',
+    maisDesvio: '+ {a} km de desvio',
+    semMaisLocais: 'Não há mais locais de geologia até ao fim do caminho.',
     sobreTitulo: 'Sobre o geoCaminho',
     sobreTexto: 'O geoCaminho dá a conhecer aos peregrinos do Caminho Português de Santiago os aspetos geológicos que encontram pelo caminho: rochas, paisagens e materiais de construção. Toque num ponto do mapa para ver fotografias e uma breve explicação.'
   },
@@ -125,6 +129,10 @@ const TEXTOS = {
     estaAqui: 'You are here',
     foraDaZona: 'You are outside the area of the Way shown on the map.',
     semLocalizacao: 'Could not get your location. Check that location is on and allowed for this site.',
+    proximoLocal: 'Next place',
+    pelocaminho: '{d} km along the Way',
+    maisDesvio: '+ {a} km detour',
+    semMaisLocais: 'There are no more geology places before the end of the Way.',
     sobreTitulo: 'About geoCaminho',
     sobreTexto: 'geoCaminho shows pilgrims on the Portuguese Way of St. James the geology they meet along the route: rocks, landscapes and building materials. Tap a point on the map to see photos and a short explanation.'
   },
@@ -179,6 +187,10 @@ const TEXTOS = {
     estaAqui: 'Está aquí',
     foraDaZona: 'Está fuera de la zona del Camino que muestra el mapa.',
     semLocalizacao: 'No se ha podido obtener su ubicación. Compruebe que la ubicación está activada y permitida para este sitio.',
+    proximoLocal: 'Próximo lugar',
+    pelocaminho: '{d} km por el Camino',
+    maisDesvio: '+ {a} km de desvío',
+    semMaisLocais: 'No hay más lugares de geología hasta el final del Camino.',
     sobreTitulo: 'Sobre geoCaminho',
     sobreTexto: 'geoCaminho da a conocer a los peregrinos del Camino Portugués de Santiago los aspectos geológicos que encuentran por el camino: rocas, paisajes y materiales de construcción. Toque un punto del mapa para ver fotografías y una breve explicación.'
   }
