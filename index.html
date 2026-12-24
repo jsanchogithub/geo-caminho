@@ -30,13 +30,20 @@ const caminho = fetch('dados/caminho-costa.geojson')
     limites.extend(linha.getBounds());
   });
 
-// Locais com fotografias
+// Locais: os de geologia usam o marcador próprio, os outros o marcador normal
 const locais = fetch('dados/locais.json')
   .then(r => r.json())
   .then(locais => {
     locais.forEach(l => {
-      L.marker([l.lat, l.lon]).addTo(mapa)
-        .bindPopup('<b>' + traduz(l.nome) + '</b><br><a href="local.html?id=' + l.id + '">' + t('verFotos') + '</a>');
+      if (l.tipo === 'geologia') {
+        // Marcador de geologia: um toque abre logo a página do local
+        L.marker([l.lat, l.lon], { icon: marcadorGeo(), title: traduz(l.nome) }).addTo(mapa)
+          .bindTooltip(traduz(l.nome), { direction: 'top', offset: [0, -44] })
+          .on('click', () => { location.href = 'local.html?id=' + l.id; });
+      } else {
+        L.marker([l.lat, l.lon]).addTo(mapa)
+          .bindPopup('<b>' + traduz(l.nome) + '</b><br><a href="local.html?id=' + l.id + '">' + t('verFotos') + '</a>');
+      }
       limites.extend([l.lat, l.lon]);
     });
   });
