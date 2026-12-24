@@ -67,6 +67,10 @@ const TEXTOS = {
     obrigado: 'Obrigado pela sua opinião! Bom Caminho!',
     erroEnvio: 'Não foi possível enviar. Verifique a ligação à Internet e tente de novo.',
     escolhaResposta: 'Escolha uma resposta antes de enviar.',
+    minhaPosicao: 'A minha posição',
+    estaAqui: 'Está aqui',
+    foraDaZona: 'Está fora da zona do caminho apresentada no mapa.',
+    semLocalizacao: 'Não foi possível obter a sua localização. Verifique se a localização está ativa e autorizada para este site.',
     sobreTitulo: 'Sobre o geoCaminho',
     sobreTexto: 'O geoCaminho dá a conhecer aos peregrinos do Caminho Português de Santiago os aspetos geológicos que encontram pelo caminho: rochas, paisagens e materiais de construção. Toque num ponto do mapa para ver fotografias e uma breve explicação.'
   },
@@ -117,6 +121,10 @@ const TEXTOS = {
     obrigado: 'Thank you for your opinion! Buen Camino!',
     erroEnvio: 'Could not send. Check your Internet connection and try again.',
     escolhaResposta: 'Choose an answer before sending.',
+    minhaPosicao: 'My location',
+    estaAqui: 'You are here',
+    foraDaZona: 'You are outside the area of the Way shown on the map.',
+    semLocalizacao: 'Could not get your location. Check that location is on and allowed for this site.',
     sobreTitulo: 'About geoCaminho',
     sobreTexto: 'geoCaminho shows pilgrims on the Portuguese Way of St. James the geology they meet along the route: rocks, landscapes and building materials. Tap a point on the map to see photos and a short explanation.'
   },
@@ -167,6 +175,10 @@ const TEXTOS = {
     obrigado: '¡Gracias por su opinión! ¡Buen Camino!',
     erroEnvio: 'No se ha podido enviar. Compruebe la conexión a Internet e inténtelo de nuevo.',
     escolhaResposta: 'Elija una respuesta antes de enviar.',
+    minhaPosicao: 'Mi ubicación',
+    estaAqui: 'Está aquí',
+    foraDaZona: 'Está fuera de la zona del Camino que muestra el mapa.',
+    semLocalizacao: 'No se ha podido obtener su ubicación. Compruebe que la ubicación está activada y permitida para este sitio.',
     sobreTitulo: 'Sobre geoCaminho',
     sobreTexto: 'geoCaminho da a conocer a los peregrinos del Camino Portugués de Santiago los aspectos geológicos que encuentran por el camino: rocas, paisajes y materiales de construcción. Toque un punto del mapa para ver fotografías y una breve explicación.'
   }
@@ -203,6 +215,15 @@ function traduz(valor) {
 // Marcador próprio para os locais de interesse geológico (img/marcador-geo.svg)
 function marcadorGeo() {
   return L.icon({ iconUrl: 'img/marcador-geo.svg', iconSize: [36, 48], iconAnchor: [18, 47], tooltipAnchor: [0, 0] });
+}
+
+// Mensagem curta que aparece por cima do mapa e desaparece sozinha
+function aviso(texto) {
+  const antigo = document.getElementById('avisoRapido'); if (antigo) antigo.remove();
+  document.body.insertAdjacentHTML('beforeend', '<div class="aviso-rapido" id="avisoRapido" role="status"></div>');
+  const a = document.getElementById('avisoRapido');
+  a.textContent = texto;
+  setTimeout(() => a.remove(), 5000);
 }
 
 // Número no formato da língua (1,6 / 1.6)
