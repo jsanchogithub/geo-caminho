@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>geoCaminho</title>
+<meta name="description" content="Descubra as rochas e paisagens do Caminho Português de Santiago pela costa, do Porto a Caminha.">
+<!-- Pré-visualização nas redes sociais (Open Graph). Se o site mudar de endereço, mudar aqui também. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="geoCaminho">
+<meta property="og:title" content="geoCaminho – Locais de interesse geológico">
+<meta property="og:description" content="Descubra as rochas e paisagens do Caminho Português de Santiago pela costa, do Porto a Caminha.">
+<meta property="og:url" content="https://jsanchogithub.github.io/geo-caminho/local.html">
+<meta property="og:image" content="https://jsanchogithub.github.io/geo-caminho/img/partilha.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <link rel="stylesheet" href="css/estilo.css">
@@ -14,6 +26,7 @@
 <a href="index.html" id="voltar"></a>
 <h1 id="titulo"></h1>
 <p id="descricao" class="destaque"></p>
+<button type="button" class="botao secundario partilhar-local" id="partilharLocal"></button>
 <div id="detalhe"></div>
 <div id="blocoFotos"></div>
 <div id="rodape"></div>
@@ -21,6 +34,8 @@
 <script>
 document.getElementById('voltar').textContent = '\u2190 ' + t('voltar');
 document.getElementById('titulo').textContent = t('carregar');
+document.getElementById('partilharLocal').textContent = '\u{1F517} ' + t('partilharLocal');
+document.getElementById('partilharLocal').addEventListener('click', () => partilha(document.title, urlParaPartilhar()));
 
 // Escapa texto antes de o pôr em HTML
 function esc(s) {
