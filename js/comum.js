@@ -57,6 +57,16 @@ const TEXTOS = {
     copiarLink: 'Copiar link',
     linkCopiado: 'Link copiado!',
     fechar: 'Fechar',
+    opiniao: 'Dê a sua opinião',
+    opiniaoIntro: 'Obrigado por usar o geoCaminho! Leva menos de um minuto e as respostas são anónimas.',
+    pergInteresse: 'Achou o geoCaminho interessante?',
+    nada: 'Nada',
+    muito: 'Muito',
+    enviar: 'Enviar',
+    aEnviar: 'A enviar...',
+    obrigado: 'Obrigado pela sua opinião! Bom Caminho!',
+    erroEnvio: 'Não foi possível enviar. Verifique a ligação à Internet e tente de novo.',
+    escolhaResposta: 'Escolha uma resposta antes de enviar.',
     sobreTitulo: 'Sobre o geoCaminho',
     sobreTexto: 'O geoCaminho dá a conhecer aos peregrinos do Caminho Português de Santiago os aspetos geológicos que encontram pelo caminho: rochas, paisagens e materiais de construção. Toque num ponto do mapa para ver fotografias e uma breve explicação.'
   },
@@ -97,6 +107,16 @@ const TEXTOS = {
     copiarLink: 'Copy link',
     linkCopiado: 'Link copied!',
     fechar: 'Close',
+    opiniao: 'Give your opinion',
+    opiniaoIntro: 'Thank you for using geoCaminho! It takes less than a minute and answers are anonymous.',
+    pergInteresse: 'Did you find geoCaminho interesting?',
+    nada: 'Not at all',
+    muito: 'Very much',
+    enviar: 'Send',
+    aEnviar: 'Sending...',
+    obrigado: 'Thank you for your opinion! Buen Camino!',
+    erroEnvio: 'Could not send. Check your Internet connection and try again.',
+    escolhaResposta: 'Choose an answer before sending.',
     sobreTitulo: 'About geoCaminho',
     sobreTexto: 'geoCaminho shows pilgrims on the Portuguese Way of St. James the geology they meet along the route: rocks, landscapes and building materials. Tap a point on the map to see photos and a short explanation.'
   },
@@ -137,6 +157,16 @@ const TEXTOS = {
     copiarLink: 'Copiar enlace',
     linkCopiado: '¡Enlace copiado!',
     fechar: 'Cerrar',
+    opiniao: 'Dé su opinión',
+    opiniaoIntro: '¡Gracias por usar geoCaminho! Lleva menos de un minuto y las respuestas son anónimas.',
+    pergInteresse: '¿Le ha parecido interesante geoCaminho?',
+    nada: 'Nada',
+    muito: 'Mucho',
+    enviar: 'Enviar',
+    aEnviar: 'Enviando...',
+    obrigado: '¡Gracias por su opinión! ¡Buen Camino!',
+    erroEnvio: 'No se ha podido enviar. Compruebe la conexión a Internet e inténtelo de nuevo.',
+    escolhaResposta: 'Elija una respuesta antes de enviar.',
     sobreTitulo: 'Sobre geoCaminho',
     sobreTexto: 'geoCaminho da a conocer a los peregrinos del Camino Portugués de Santiago los aspectos geológicos que encuentran por el camino: rocas, paisajes y materiales de construcción. Toque un punto del mapa para ver fotografías y una breve explicación.'
   }
@@ -257,6 +287,7 @@ function criaMenu() {
       '<h2>' + t('geologia') + '</h2>' +
       geologia +
       '<hr>' +
+      '<a href="opiniao.html">' + t('opiniao') + '</a>' +
       '<a href="#" id="menuPartilhar">' + t('partilharSite') + '</a>' +
     '</nav>');
 
