@@ -14,6 +14,25 @@ document.head.insertAdjacentHTML('beforeend',
 // Endereço público do site (mudar aqui se o site passar para outro endereço)
 const SITE_URL = 'https://jsanchogithub.github.io/geo-caminho/';
 
+// Contagem de visitas com o GoatCounter (sem cookies, sem dados pessoais)
+// Painel: https://geocaminho.goatcounter.com
+// As visitas feitas a partir do próprio computador (localhost) não são contadas.
+window.goatcounter = {
+  // Conta cada página com o seu ?id=, mas sem o ?lang= (a mesma página em várias línguas conta como uma)
+  path: function () {
+    const u = new URL(location.href);
+    u.searchParams.delete('lang');
+    return u.pathname + u.search;
+  }
+};
+(function () {
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter', 'https://geocaminho.goatcounter.com/count');
+  document.head.appendChild(s);
+})();
+
 // Páginas do grupo Geologia no menu (para acrescentar uma página, juntar uma linha aqui)
 const PAGINAS_GEOLOGIA = [
   { url: 'eras.html', titulo: { pt: 'Eras Geológicas', en: 'Geological Eras', es: 'Eras Geológicas' } }
@@ -77,6 +96,7 @@ const TEXTOS = {
     maisDesvio: '+ {a} km de desvio',
     semMaisLocais: 'Não há mais locais de geologia até ao fim do caminho.',
     sobreTitulo: 'Sobre o geoCaminho',
+    privacidade: 'Para saber quantas pessoas visitam o site, o geoCaminho usa o GoatCounter, um contador de visitas que não usa cookies nem recolhe dados pessoais.',
     sobreTexto: 'O geoCaminho dá a conhecer aos peregrinos do Caminho Português de Santiago os aspetos geológicos que encontram pelo caminho: rochas, paisagens e materiais de construção. Toque num ponto do mapa para ver fotografias e uma breve explicação.'
   },
   en: {
@@ -136,6 +156,7 @@ const TEXTOS = {
     maisDesvio: '+ {a} km detour',
     semMaisLocais: 'There are no more geology places before the end of the Way.',
     sobreTitulo: 'About geoCaminho',
+    privacidade: 'To know how many people visit the site, geoCaminho uses GoatCounter, a visit counter that uses no cookies and collects no personal data.',
     sobreTexto: 'geoCaminho shows pilgrims on the Portuguese Way of St. James the geology they meet along the route: rocks, landscapes and building materials. Tap a point on the map to see photos and a short explanation.'
   },
   es: {
@@ -195,6 +216,7 @@ const TEXTOS = {
     maisDesvio: '+ {a} km de desvío',
     semMaisLocais: 'No hay más lugares de geología hasta el final del Camino.',
     sobreTitulo: 'Sobre geoCaminho',
+    privacidade: 'Para saber cuántas personas visitan el sitio, geoCaminho usa GoatCounter, un contador de visitas que no usa cookies ni recoge datos personales.',
     sobreTexto: 'geoCaminho da a conocer a los peregrinos del Camino Portugués de Santiago los aspectos geológicos que encuentran por el camino: rocas, paisajes y materiales de construcción. Toque un punto del mapa para ver fotografías y una breve explicación.'
   }
 };
