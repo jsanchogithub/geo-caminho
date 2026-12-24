@@ -86,3 +86,20 @@ html[lang="es"] .traducao[lang="es"] { display: block; }
 .era-paleozoico { background: #2f6f9f; }
 .era-precambrico { background: #8a4f7d; }
 .nota { font-size: 14px; color: #666; }
+
+/* Página de local */
+.destaque { font-size: 17px; color: #444; }
+.conteudo h2 { margin-top: 28px; font-size: 20px; color: #5b4636; }
+.ficha th { width: 38%; background: #f0ebe6; font-weight: 600; }
+.mini-mapa { height: 260px; border-radius: 8px; margin: 16px 0 6px; }
+.legenda { font-size: 14px; color: #666; margin: 0 0 12px; }
+.linha-caminho { display: inline-block; width: 24px; height: 5px; background: #f5c400; border: 1px solid #5b4636; vertical-align: middle; }
+.linha-desvio { display: inline-block; width: 24px; border-top: 3px dashed #b5532f; vertical-align: middle; }
+.botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.botao {
+  display: inline-block; padding: 10px 14px; border-radius: 6px;
+  background: #5b4636; color: #fff !important; text-decoration: none; font-size: 15px;
+}
+.botao.secundario { background: #fff; color: #5b4636 !important; border: 1px solid #5b4636; }
+.aviso { margin: 20px 0; padding: 12px 14px; background: #fff6dc; border-left: 4px solid #d9a441; border-radius: 4px; }
+.fontes { padding-left: 20px; font-size: 14px; }
