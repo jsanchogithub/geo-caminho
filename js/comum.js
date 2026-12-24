@@ -28,6 +28,25 @@ const TEXTOS = {
     carregar: 'A carregar...',
     naoEncontrado: 'Local não encontrado',
     semFotos: 'Ainda sem fotografias.',
+    fichaGeo: 'Ficha geológica',
+    classificacao: 'Classificação',
+    localizacao: 'Localização',
+    area: 'Área',
+    rochas: 'Rochas',
+    minerais: 'Minerais',
+    idade: 'Idade',
+    formas: 'Formas de relevo',
+    distancia: 'Distância ao caminho',
+    distanciaTexto: '{d} km em linha reta (cerca de {a} km a pé), perto do km {k} do caminho, contado a partir da Sé do Porto',
+    coordenadas: 'Coordenadas',
+    oQueVer: 'O que ver',
+    conselhos: 'Conselhos',
+    fotografias: 'Fotografias',
+    fontes: 'Fontes',
+    comoChegar: 'Como chegar a pé',
+    verOSM: 'Ver no OpenStreetMap',
+    legendaCaminho: 'Caminho',
+    legendaDesvio: 'Desvio',
     sobreTitulo: 'Sobre o geoCaminho',
     sobreTexto: 'O geoCaminho dá a conhecer aos peregrinos do Caminho Português de Santiago os aspetos geológicos que encontram pelo caminho: rochas, paisagens e materiais de construção. Toque num ponto do mapa para ver fotografias e uma breve explicação.'
   },
@@ -42,6 +61,25 @@ const TEXTOS = {
     carregar: 'Loading...',
     naoEncontrado: 'Place not found',
     semFotos: 'No photos yet.',
+    fichaGeo: 'Geological data',
+    classificacao: 'Status',
+    localizacao: 'Location',
+    area: 'Area',
+    rochas: 'Rocks',
+    minerais: 'Minerals',
+    idade: 'Age',
+    formas: 'Landforms',
+    distancia: 'Distance from the Way',
+    distanciaTexto: '{d} km in a straight line (about {a} km on foot), near km {k} of the Way, counted from Porto Cathedral',
+    coordenadas: 'Coordinates',
+    oQueVer: 'What to see',
+    conselhos: 'Tips',
+    fotografias: 'Photos',
+    fontes: 'Sources',
+    comoChegar: 'Walking directions',
+    verOSM: 'View on OpenStreetMap',
+    legendaCaminho: 'Way',
+    legendaDesvio: 'Detour',
     sobreTitulo: 'About geoCaminho',
     sobreTexto: 'geoCaminho shows pilgrims on the Portuguese Way of St. James the geology they meet along the route: rocks, landscapes and building materials. Tap a point on the map to see photos and a short explanation.'
   },
@@ -56,6 +94,25 @@ const TEXTOS = {
     carregar: 'Cargando...',
     naoEncontrado: 'Lugar no encontrado',
     semFotos: 'Todavía no hay fotografías.',
+    fichaGeo: 'Ficha geológica',
+    classificacao: 'Clasificación',
+    localizacao: 'Ubicación',
+    area: 'Superficie',
+    rochas: 'Rocas',
+    minerais: 'Minerales',
+    idade: 'Edad',
+    formas: 'Formas de relieve',
+    distancia: 'Distancia al Camino',
+    distanciaTexto: '{d} km en línea recta (unos {a} km a pie), cerca del km {k} del Camino, contado desde la Catedral de Oporto',
+    coordenadas: 'Coordenadas',
+    oQueVer: 'Qué ver',
+    conselhos: 'Consejos',
+    fotografias: 'Fotografías',
+    fontes: 'Fuentes',
+    comoChegar: 'Cómo llegar a pie',
+    verOSM: 'Ver en OpenStreetMap',
+    legendaCaminho: 'Camino',
+    legendaDesvio: 'Desvío',
     sobreTitulo: 'Sobre geoCaminho',
     sobreTexto: 'geoCaminho da a conocer a los peregrinos del Camino Portugués de Santiago los aspectos geológicos que encuentran por el camino: rocas, paisajes y materiales de construcción. Toque un punto del mapa para ver fotografías y una breve explicación.'
   }
@@ -87,6 +144,16 @@ function t(chave) {
 function traduz(valor) {
   if (valor && typeof valor === 'object') return valor[LINGUA] || valor.pt || '';
   return valor || '';
+}
+
+// Marcador próprio para os locais de interesse geológico (img/marcador-geo.svg)
+function marcadorGeo() {
+  return L.icon({ iconUrl: 'img/marcador-geo.svg', iconSize: [36, 48], iconAnchor: [18, 47], tooltipAnchor: [0, 0] });
+}
+
+// Número no formato da língua (1,6 / 1.6)
+function numero(n) {
+  return Number(n).toLocaleString(LINGUA === 'en' ? 'en-GB' : LINGUA);
 }
 
 function mudaLingua(l) {
