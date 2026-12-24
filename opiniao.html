@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>geoCaminho</title>
+<meta name="description" content="Descubra as rochas e paisagens do Caminho Português de Santiago pela costa, do Porto a Caminha.">
+<!-- Pré-visualização nas redes sociais (Open Graph). Se o site mudar de endereço, mudar aqui também. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="geoCaminho">
+<meta property="og:title" content="geoCaminho – Dê a sua opinião">
+<meta property="og:description" content="Descubra as rochas e paisagens do Caminho Português de Santiago pela costa, do Porto a Caminha.">
+<meta property="og:url" content="https://jsanchogithub.github.io/geo-caminho/opiniao.html">
+<meta property="og:image" content="https://jsanchogithub.github.io/geo-caminho/img/partilha.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<script src="js/comum.js"></script>
+<main class="conteudo">
+<h1 id="titulo"></h1>
+<p id="intro"></p>
+
+<form id="formOpiniao" novalidate>
+  <div class="pergunta">
+    <p id="pergInteresse"></p>
+    <div class="escala" role="radiogroup" aria-labelledby="pergInteresse">
+      <label><input type="radio" name="interesse" value="1"><span>1</span></label>
+      <label><input type="radio" name="interesse" value="2"><span>2</span></label>
+      <label><input type="radio" name="interesse" value="3"><span>3</span></label>
+      <label><input type="radio" name="interesse" value="4"><span>4</span></label>
+      <label><input type="radio" name="interesse" value="5"><span>5</span></label>
+    </div>
+    <div class="extremos"><span id="nada"></span><span id="muito"></span></div>
+  </div>
+  <button type="submit" class="botao" id="enviar"></button>
+  <p class="mensagem" id="mensagem" aria-live="polite"></p>
+</form>
+<div class="agradecimento" id="agradecimento" hidden></div>
+</main>
+
+<script>
+// ===== Ligação ao Google Forms =====
+// Endereço de envio: o mesmo do formulário, com "formResponse" no fim em vez de "viewform".
+const FORM_ENVIO = 'https://docs.google.com/forms/d/e/1FAIpQLSfR03tiLEeqfkJT6DKpwUaXzUmIAH1J-IbLkYVh4kTBJgIUvQ/formResponse';
+// Identificador de cada pergunta no Google Forms (obtido com "Obter link pré-preenchido").
+const CAMPOS = {
+  interesse: 'entry.000000000'   // <-- substituir pelo número verdadeiro
+};
+// ===================================
+
+document.title = t('opiniao') + ' - geoCaminho';
+document.getElementById('titulo').textContent = t('opiniao');
+document.getElementById('intro').textContent = t('opiniaoIntro');
+document.getElementById('pergInteresse').textContent = t('pergInteresse');
+document.getElementById('nada').textContent = '1 = ' + t('nada');
+document.getElementById('muito').textContent = '5 = ' + t('muito');
+document.getElementById('enviar').textContent = t('enviar');
+
+const form = document.getElementById('formOpiniao');
+const msg = document.getElementById('mensagem');
+const botao = document.getElementById('enviar');
+form.addEventListener('change', () => { msg.textContent = ''; msg.className = 'mensagem'; });
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  msg.textContent = ''; msg.className = 'mensagem';
+  const escolha = form.querySelector('input[name="interesse"]:checked');
+  if (!escolha) { msg.textContent = t('escolhaResposta'); msg.classList.add('erro'); return; }
+
+  const dados = new URLSearchParams();
+  dados.append(CAMPOS.interesse, escolha.value);
+
+  botao.disabled = true; botao.textContent = t('aEnviar');
+  // O Google não deixa ler a resposta (no-cors): se o pedido sair, os dados chegam.
+  fetch(FORM_ENVIO, { method: 'POST', mode: 'no-cors', body: dados })
+    .then(() => {
+      form.hidden = true;
+      const ok = document.getElementById('agradecimento');
+      ok.textContent = '\u{1F41A} ' + t('obrigado');
+      ok.hidden = false;
+    })
+    .catch(() => {
+      botao.disabled = false; botao.textContent = t('enviar');
+      msg.textContent = t('erroEnvio'); msg.classList.add('erro');
+    });
+});
+</script>
+</body>
+</html>
