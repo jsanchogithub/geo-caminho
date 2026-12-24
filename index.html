@@ -12,23 +12,38 @@
 <script src="js/comum.js"></script>
 <div id="mapa"></div>
 <script>
-const mapa = L.map('mapa').setView([41.5, -8.6], 8);
+const mapa = L.map('mapa').setView([41.5, -8.75], 9);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19,
   attribution: '&copy; OpenStreetMap'
 }).addTo(mapa);
 
-fetch('dados/locais.json')
+// Área a mostrar ao abrir: o caminho e os locais
+const limites = L.latLngBounds([]);
+
+// Caminho Português da Costa (fixo): contorno escuro com linha amarela por cima
+const caminho = fetch('dados/caminho-costa.geojson')
+  .then(r => r.json())
+  .then(dados => {
+    L.geoJSON(dados, { interactive: false, style: { color: '#5b4636', weight: 7, opacity: 0.8 } }).addTo(mapa);
+    const linha = L.geoJSON(dados, { interactive: false, style: { color: '#f5c400', weight: 4, opacity: 1 } }).addTo(mapa);
+    limites.extend(linha.getBounds());
+  });
+
+// Locais com fotografias
+const locais = fetch('dados/locais.json')
   .then(r => r.json())
   .then(locais => {
-    const pontos = [];
     locais.forEach(l => {
       L.marker([l.lat, l.lon]).addTo(mapa)
         .bindPopup('<b>' + traduz(l.nome) + '</b><br><a href="local.html?id=' + l.id + '">' + t('verFotos') + '</a>');
-      pontos.push([l.lat, l.lon]);
+      limites.extend([l.lat, l.lon]);
     });
-    if (pontos.length) mapa.fitBounds(pontos, { padding: [40, 40] });
   });
+
+Promise.allSettled([caminho, locais]).then(() => {
+  if (limites.isValid()) mapa.fitBounds(limites, { padding: [30, 30] });
+});
 </script>
 </body>
 </html>
