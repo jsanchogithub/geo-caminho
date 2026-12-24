@@ -11,6 +11,9 @@ const LINGUAS = {
 document.head.insertAdjacentHTML('beforeend',
   '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.9.0/css/flag-icons.min.css">');
 
+// Endereço público do site (mudar aqui se o site passar para outro endereço)
+const SITE_URL = 'https://jsanchogithub.github.io/geo-caminho/';
+
 // Páginas do grupo Geologia no menu (para acrescentar uma página, juntar uma linha aqui)
 const PAGINAS_GEOLOGIA = [
   { url: 'eras.html', titulo: { pt: 'Eras Geológicas', en: 'Geological Eras', es: 'Eras Geológicas' } }
@@ -47,6 +50,13 @@ const TEXTOS = {
     verOSM: 'Ver no OpenStreetMap',
     legendaCaminho: 'Caminho',
     legendaDesvio: 'Desvio',
+    partilhar: 'Partilhar',
+    partilharSite: 'Partilhar o geoCaminho',
+    partilharLocal: 'Partilhar este local',
+    partilhaTexto: 'Descobre a geologia do Caminho Português de Santiago com o geoCaminho',
+    copiarLink: 'Copiar link',
+    linkCopiado: 'Link copiado!',
+    fechar: 'Fechar',
     sobreTitulo: 'Sobre o geoCaminho',
     sobreTexto: 'O geoCaminho dá a conhecer aos peregrinos do Caminho Português de Santiago os aspetos geológicos que encontram pelo caminho: rochas, paisagens e materiais de construção. Toque num ponto do mapa para ver fotografias e uma breve explicação.'
   },
@@ -80,6 +90,13 @@ const TEXTOS = {
     verOSM: 'View on OpenStreetMap',
     legendaCaminho: 'Way',
     legendaDesvio: 'Detour',
+    partilhar: 'Share',
+    partilharSite: 'Share geoCaminho',
+    partilharLocal: 'Share this place',
+    partilhaTexto: 'Discover the geology of the Portuguese Way of St. James with geoCaminho',
+    copiarLink: 'Copy link',
+    linkCopiado: 'Link copied!',
+    fechar: 'Close',
     sobreTitulo: 'About geoCaminho',
     sobreTexto: 'geoCaminho shows pilgrims on the Portuguese Way of St. James the geology they meet along the route: rocks, landscapes and building materials. Tap a point on the map to see photos and a short explanation.'
   },
@@ -113,6 +130,13 @@ const TEXTOS = {
     verOSM: 'Ver en OpenStreetMap',
     legendaCaminho: 'Camino',
     legendaDesvio: 'Desvío',
+    partilhar: 'Compartir',
+    partilharSite: 'Compartir geoCaminho',
+    partilharLocal: 'Compartir este lugar',
+    partilhaTexto: 'Descubre la geología del Camino Portugués de Santiago con geoCaminho',
+    copiarLink: 'Copiar enlace',
+    linkCopiado: '¡Enlace copiado!',
+    fechar: 'Cerrar',
     sobreTitulo: 'Sobre geoCaminho',
     sobreTexto: 'geoCaminho da a conocer a los peregrinos del Camino Portugués de Santiago los aspectos geológicos que encuentran por el camino: rocas, paisajes y materiales de construcción. Toque un punto del mapa para ver fotografías y una breve explicación.'
   }
@@ -163,6 +187,46 @@ function mudaLingua(l) {
   location.href = u.toString();
 }
 
+// Partilhar: usa a partilha do telemóvel quando existe; senão mostra uma janela com links
+function partilha(titulo, url) {
+  const texto = t('partilhaTexto');
+  if (navigator.share) {
+    navigator.share({ title: titulo, text: texto, url: url }).catch(() => {});
+    return;
+  }
+  const u = encodeURIComponent(url), tx = encodeURIComponent(texto);
+  const links = [
+    ['WhatsApp', 'https://wa.me/?text=' + tx + '%20' + u],
+    ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + u],
+    ['X', 'https://twitter.com/intent/tweet?text=' + tx + '&url=' + u],
+    ['E-mail', 'mailto:?subject=' + encodeURIComponent(titulo) + '&body=' + tx + '%0A%0A' + u]
+  ];
+  document.body.insertAdjacentHTML('beforeend',
+    '<div class="janela-fundo" id="janelaPartilha"><div class="janela" role="dialog" aria-label="' + t('partilhar') + '">' +
+      '<h2>' + t('partilhar') + '</h2>' +
+      links.map(l => '<a class="botao-partilha" target="_blank" rel="noopener" href="' + l[1] + '">' + l[0] + '</a>').join('') +
+      '<button type="button" class="botao-partilha" id="copiarLink">' + t('copiarLink') + '</button>' +
+      '<button type="button" class="fechar" id="fecharPartilha">' + t('fechar') + '</button>' +
+    '</div></div>');
+  const janela = document.getElementById('janelaPartilha');
+  const fecha = () => janela.remove();
+  document.getElementById('fecharPartilha').addEventListener('click', fecha);
+  janela.addEventListener('click', e => { if (e.target === janela) fecha(); });
+  document.getElementById('copiarLink').addEventListener('click', e => {
+    const b = e.target;
+    const ok = () => { b.textContent = t('linkCopiado'); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(ok, () => prompt(t('copiarLink'), url));
+    else prompt(t('copiarLink'), url);
+  });
+}
+
+// Endereço da página atual para partilhar, sem o ?lang= (quem recebe vê na sua língua)
+function urlParaPartilhar() {
+  const u = new URL(location.href);
+  u.searchParams.delete('lang');
+  return u.toString();
+}
+
 function criaMenu() {
   const bandeira = l => '<span class="fi fi-' + LINGUAS[l].bandeira + '"></span>';
 
@@ -192,6 +256,8 @@ function criaMenu() {
       '<a href="sobre.html">' + t('sobre') + '</a>' +
       '<h2>' + t('geologia') + '</h2>' +
       geologia +
+      '<hr>' +
+      '<a href="#" id="menuPartilhar">' + t('partilharSite') + '</a>' +
     '</nav>');
 
   const botao = document.getElementById('botaoMenu');
@@ -206,6 +272,11 @@ function criaMenu() {
 
   botao.addEventListener('click', () => abre(!gaveta.classList.contains('aberta')));
   fundo.addEventListener('click', () => abre(false));
+  document.getElementById('menuPartilhar').addEventListener('click', e => {
+    e.preventDefault();
+    abre(false);
+    partilha('geoCaminho', SITE_URL);
+  });
 
   // Lista de línguas
   const botaoLingua = document.getElementById('botaoLingua');
@@ -221,7 +292,12 @@ function criaMenu() {
     b.addEventListener('click', () => mudaLingua(b.dataset.lingua)));
   document.addEventListener('click', e => { if (!lista.contains(e.target)) abreLinguas(false); });
 
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { abre(false); abreLinguas(false); } });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      abre(false); abreLinguas(false);
+      const j = document.getElementById('janelaPartilha'); if (j) j.remove();
+    }
+  });
 }
 
 criaMenu();
