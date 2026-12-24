@@ -156,3 +156,15 @@ button.botao:disabled { opacity: 0.6; cursor: default; }
   max-width: 90vw; padding: 10px 16px; border-radius: 8px;
   background: rgba(40, 30, 22, 0.92); color: #fff; font-size: 15px; text-align: center;
 }
+
+/* Painel "próximo local" no mapa */
+.painel-proximo {
+  position: fixed; left: 10px; right: 66px; bottom: 26px; z-index: 1000;
+  padding: 10px 12px; border-radius: 8px; background: #fff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35); font-size: 14px; color: #333;
+  display: flex; align-items: center; gap: 10px; text-decoration: none;
+}
+.painel-proximo img { width: 27px; height: 36px; flex: none; }
+.painel-proximo .titulo-proximo { font-size: 12px; text-transform: uppercase; color: #888; }
+.painel-proximo .nome-proximo { font-weight: 600; color: #5b4636; }
+.painel-proximo .dist-proximo { color: #555; }
