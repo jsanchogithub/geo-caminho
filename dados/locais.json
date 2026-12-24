@@ -1,50 +1,174 @@
 [
-  { "id": 1, "lat": 41.1429, "lon": -8.6111,
-    "nome": { "pt": "Sé do Porto", "en": "Porto Cathedral", "es": "Catedral de Oporto" },
-    "descricao": {
-      "pt": "Ponto de partida do Caminho Português.",
-      "en": "Starting point of the Portuguese Way.",
-      "es": "Punto de partida del Camino Portugués."
+  {
+    "id": 3,
+    "tipo": "geologia",
+    "lat": 41.15176,
+    "lon": -8.67804,
+    "nome": {
+      "pt": "Praia dos Ingleses (Foz do Douro)",
+      "en": "Praia dos Ingleses (Foz do Douro)",
+      "es": "Praia dos Ingleses (Foz do Douro)"
     },
-    "fotos": ["teste.jpg"] },
-
-  { "id": 2, "tipo": "geologia", "lat": 41.79109, "lon": -8.87053,
-    "nome": { "pt": "Pavimentos Graníticos da Gatenha", "en": "Gatenha Granite Pavements", "es": "Pavimentos Graníticos de Gatenha" },
+    "descricao": {
+      "pt": "Afloramentos do Complexo Metamórfico da Foz do Douro: gnaisses, metassedimentos e anfibolitos muito deformados, entre as rochas mais antigas da região do Porto.",
+      "en": "Outcrops of the Foz do Douro Metamorphic Complex: strongly deformed gneisses, metasediments and amphibolites, among the oldest rocks in the Porto area.",
+      "es": "Afloramientos del Complejo Metamórfico de Foz do Douro: gneises, metasedimentos y anfibolitas muy deformados, entre las rocas más antiguas de la zona de Oporto."
+    },
+    "caminho": {
+      "km": 6,
+      "distancia_km": 0,
+      "a_pe_km": 0,
+      "ponto": [
+        41.15171,
+        -8.67834
+      ]
+    },
+    "ficha": [
+      {
+        "campo": "classificacao",
+        "pt": "Complexo Metamórfico da Foz do Douro, classificado como Património Natural Municipal; faz parte do Passeio Geológico da Foz do Douro",
+        "en": "Foz do Douro Metamorphic Complex, listed as Municipal Natural Heritage; part of the Foz do Douro Geological Walk",
+        "es": "Complejo Metamórfico de Foz do Douro, catalogado como Patrimonio Natural Municipal; forma parte del Paseo Geológico de Foz do Douro"
+      },
+      {
+        "campo": "localizacao",
+        "pt": "Praia dos Ingleses, Foz do Douro, Porto. O complexo estende-se por cerca de 3 km de costa, da foz do Douro ao Castelo do Queijo",
+        "en": "Praia dos Ingleses, Foz do Douro, Porto. The complex runs for about 3 km of coast, from the Douro mouth to Castelo do Queijo",
+        "es": "Praia dos Ingleses, Foz do Douro, Oporto. El complejo se extiende por unos 3 km de costa, desde la desembocadura del Duero hasta el Castelo do Queijo"
+      },
+      {
+        "campo": "rochas",
+        "pt": "Ortognaisses leucocratas e biotíticos, gnaisses migmatíticos, metassedimentos (micaxistos) e anfibolitos, cortados por granitos variscos",
+        "en": "Leucocratic and biotite orthogneisses, migmatitic gneisses, metasediments (mica schists) and amphibolites, cut by Variscan granites",
+        "es": "Ortogneises leucocráticos y biotíticos, gneises migmatíticos, metasedimentos (micaesquistos) y anfibolitas, cortados por granitos variscos"
+      },
+      {
+        "campo": "minerais",
+        "pt": "Quartzo, feldspatos e micas (biotite e moscovite) nos gnaisses; anfíbola e plagioclase nos anfibolitos",
+        "en": "Quartz, feldspars and micas (biotite and muscovite) in the gneisses; amphibole and plagioclase in the amphibolites",
+        "es": "Cuarzo, feldespatos y micas (biotita y moscovita) en los gneises; anfíbol y plagioclasa en las anfibolitas"
+      },
+      {
+        "campo": "idade",
+        "pt": "Pré-Câmbrico (Proterozoico) segundo a maioria dos autores; alguns gnaisses biotíticos foram datados de cerca de 450 a 420 milhões de anos. A idade exata continua em estudo",
+        "en": "Precambrian (Proterozoic) according to most authors; some biotite gneisses have been dated to about 450 to 420 million years. The exact age is still being studied",
+        "es": "Precámbrico (Proterozoico) según la mayoría de los autores; algunos gneises biotíticos se han datado en unos 450 a 420 millones de años. La edad exacta sigue en estudio"
+      },
+      {
+        "campo": "formas",
+        "pt": "Plataformas e pequenos promontórios rochosos entre praias; foliação quase vertical, dobras e faixas de cisalhamento",
+        "en": "Rocky platforms and small headlands between beaches; near-vertical foliation, folds and shear bands",
+        "es": "Plataformas y pequeños promontorios rocosos entre playas; foliación casi vertical, pliegues y bandas de cizalla"
+      }
+    ],
+    "texto": {
+      "pt": [
+        "Logo no início do Caminho da Costa, ainda no Porto, as rochas da Foz são muito diferentes dos granitos que vão acompanhar o peregrino até Caminha. São rochas metamórficas: formaram-se a partir de rochas mais antigas, sedimentares e magmáticas, que foram transformadas pela pressão e pelo calor a grande profundidade.",
+        "Os gnaisses reconhecem-se pelas bandas claras e escuras, alinhadas e muitas vezes dobradas. Os gnaisses leucocratas, quase brancos, são ricos em quartzo e feldspato; os mais escuros têm mais biotite. Entre eles aparecem micaxistos, que brilham por causa das micas, e anfibolitos, rochas escuras e pesadas.",
+        "Estas rochas foram esmagadas e esticadas ao longo de uma grande zona de falhas, a faixa de cisalhamento Porto–Tomar, durante a colisão de continentes que formou a cadeia varisca. Por isso as bandas estão quase na vertical e o desenho das rochas parece um tecido enrugado. Mais tarde foram cortadas por granitos, como o do Castelo do Queijo, um pouco mais a norte.",
+        "Toda a faixa entre a foz do Douro e o Castelo do Queijo pode ser percorrida no Passeio Geológico da Foz do Douro, criado pela Câmara do Porto, com um centro interpretativo junto à Praia dos Ingleses."
+      ],
+      "en": [
+        "Right at the start of the Coastal Way, still in Porto, the rocks at Foz are very different from the granites that will accompany pilgrims all the way to Caminha. They are metamorphic rocks: they formed from older sedimentary and igneous rocks that were transformed by pressure and heat deep underground.",
+        "Gneisses are recognised by their light and dark bands, lined up and often folded. The leucocratic, almost white gneisses are rich in quartz and feldspar; the darker ones contain more biotite. Between them there are mica schists, which glitter because of their micas, and amphibolites, dark and heavy rocks.",
+        "These rocks were squeezed and stretched along a major fault zone, the Porto–Tomar shear zone, during the continental collision that built the Variscan mountain chain. That is why the bands stand almost vertical and the rock pattern looks like crumpled fabric. Later they were cut by granites, such as the Castelo do Queijo granite a little further north.",
+        "The whole strip between the Douro mouth and Castelo do Queijo can be explored on the Foz do Douro Geological Walk, created by Porto City Council, with an interpretation centre next to Praia dos Ingleses."
+      ],
+      "es": [
+        "Justo al principio del Camino de la Costa, todavía en Oporto, las rocas de Foz son muy distintas de los granitos que acompañarán al peregrino hasta Caminha. Son rocas metamórficas: se formaron a partir de rocas más antiguas, sedimentarias y magmáticas, transformadas por la presión y el calor a gran profundidad.",
+        "Los gneises se reconocen por sus bandas claras y oscuras, alineadas y a menudo plegadas. Los gneises leucocráticos, casi blancos, son ricos en cuarzo y feldespato; los más oscuros tienen más biotita. Entre ellos aparecen micaesquistos, que brillan por las micas, y anfibolitas, rocas oscuras y pesadas.",
+        "Estas rocas fueron aplastadas y estiradas a lo largo de una gran zona de fallas, la banda de cizalla Oporto–Tomar, durante la colisión de continentes que formó la cordillera varisca. Por eso las bandas están casi verticales y el dibujo de las rocas parece un tejido arrugado. Más tarde fueron cortadas por granitos, como el del Castelo do Queijo, un poco más al norte.",
+        "Toda la franja entre la desembocadura del Duero y el Castelo do Queijo puede recorrerse en el Paseo Geológico de Foz do Douro, creado por el Ayuntamiento de Oporto, con un centro de interpretación junto a la Praia dos Ingleses."
+      ]
+    },
+    "conselhos": {
+      "pt": "As melhores observações fazem-se na maré vazia, nos rochedos à volta da praia. As rochas molhadas escorregam e o mar da Foz é forte: não se aproxime da rebentação. É património protegido: observe e fotografe, sem partir nem recolher rochas.",
+      "en": "The best views are at low tide, on the rocks around the beach. Wet rocks are slippery and the sea at Foz is strong: keep away from the breaking waves. It is protected heritage: look and take photos, without breaking or collecting rocks.",
+      "es": "Las mejores observaciones se hacen con marea baja, en las rocas alrededor de la playa. Las rocas mojadas resbalan y el mar de Foz es fuerte: no se acerque a la rompiente. Es patrimonio protegido: observe y fotografíe, sin romper ni recoger rocas."
+    },
+    "fontes": [
+      {
+        "nome": "Passeio Geológico da Foz do Douro: consciencialização para a geoconservação (VIII Congresso Nacional de Geologia)",
+        "url": "https://core.ac.uk/download/143414784.pdf"
+      },
+      {
+        "nome": "Sousa, Sant'Ovaia e Noronha (2013) – Foz do Douro Metamorphic Complex, EGU General Assembly",
+        "url": "https://meetingorganizer.copernicus.org/EGU2013/EGU2013-8807.pdf"
+      },
+      {
+        "nome": "Enquadramento geológico da faixa metamórfica Porto–Espinho",
+        "url": "https://core.ac.uk/download/61899588.pdf"
+      }
+    ],
+    "fotos": []
+  },
+  {
+    "id": 2,
+    "tipo": "geologia",
+    "lat": 41.79109,
+    "lon": -8.87053,
+    "nome": {
+      "pt": "Pavimentos Graníticos da Gatenha",
+      "en": "Gatenha Granite Pavements",
+      "es": "Pavimentos Graníticos de Gatenha"
+    },
     "descricao": {
       "pt": "Plataformas de granito talhadas pelo mar na costa de Afife, com filões de pegmatito ricos em minerais raros e restos de uma praia com cerca de 125 mil anos.",
       "en": "Granite platforms carved by the sea on the Afife coast, with pegmatite veins rich in rare minerals and remains of a beach about 125,000 years old.",
       "es": "Plataformas de granito talladas por el mar en la costa de Afife, con filones de pegmatita ricos en minerales raros y restos de una playa de unos 125 000 años."
     },
-    "caminho": { "km": 97, "distancia_km": 1.6, "a_pe_km": 2, "ponto": [41.78805, -8.85215] },
+    "caminho": {
+      "km": 97,
+      "distancia_km": 1.6,
+      "a_pe_km": 2,
+      "ponto": [
+        41.78805,
+        -8.85215
+      ]
+    },
     "ficha": [
-      { "campo": "classificacao",
+      {
+        "campo": "classificacao",
         "pt": "Monumento Natural Local, Geoparque Litoral de Viana do Castelo",
         "en": "Local Natural Monument, Viana do Castelo Coastal Geopark",
-        "es": "Monumento Natural Local, Geoparque Litoral de Viana do Castelo" },
-      { "campo": "localizacao",
+        "es": "Monumento Natural Local, Geoparque Litoral de Viana do Castelo"
+      },
+      {
+        "campo": "localizacao",
         "pt": "Costa de Afife, entre a Gelfa (norte) e as praias de Afife (sul), Viana do Castelo",
         "en": "Afife coast, between Gelfa (north) and the Afife beaches (south), Viana do Castelo",
-        "es": "Costa de Afife, entre Gelfa (norte) y las playas de Afife (sur), Viana do Castelo" },
-      { "campo": "area",
+        "es": "Costa de Afife, entre Gelfa (norte) y las playas de Afife (sur), Viana do Castelo"
+      },
+      {
+        "campo": "area",
         "pt": "Cerca de 27 ha, ao longo de uns 500 m de costa",
         "en": "About 27 ha, along some 500 m of coast",
-        "es": "Unas 27 ha, a lo largo de unos 500 m de costa" },
-      { "campo": "rochas",
+        "es": "Unas 27 ha, a lo largo de unos 500 m de costa"
+      },
+      {
+        "campo": "rochas",
         "pt": "Granito do maciço de Santa Luzia, cortado por filões de pegmatito; conglomerados e areias de uma praia antiga",
         "en": "Granite of the Santa Luzia massif, cut by pegmatite veins; conglomerates and sands of an ancient beach",
-        "es": "Granito del macizo de Santa Luzia, cortado por filones de pegmatita; conglomerados y arenas de una playa antigua" },
-      { "campo": "minerais",
+        "es": "Granito del macizo de Santa Luzia, cortado por filones de pegmatita; conglomerados y arenas de una playa antigua"
+      },
+      {
+        "campo": "minerais",
         "pt": "Quartzo, feldspato potássico, albite, lepidolite, berilo, turmalina e hiddenite (uma piroxena verde rara)",
         "en": "Quartz, potassium feldspar, albite, lepidolite, beryl, tourmaline and hiddenite (a rare green pyroxene)",
-        "es": "Cuarzo, feldespato potásico, albita, lepidolita, berilo, turmalina e hiddenita (un piroxeno verde raro)" },
-      { "campo": "idade",
+        "es": "Cuarzo, feldespato potásico, albita, lepidolita, berilo, turmalina e hiddenita (un piroxeno verde raro)"
+      },
+      {
+        "campo": "idade",
         "pt": "Granito: Paleozoico (orogenia varisca). Depósitos de praia: último interglaciar (Eemiano), há cerca de 125 mil anos",
         "en": "Granite: Paleozoic (Variscan orogeny). Beach deposits: last interglacial (Eemian), about 125,000 years ago",
-        "es": "Granito: Paleozoico (orogenia varisca). Depósitos de playa: último interglaciar (Eemiense), hace unos 125 000 años" },
-      { "campo": "formas",
+        "es": "Granito: Paleozoico (orogenia varisca). Depósitos de playa: último interglaciar (Eemiense), hace unos 125 000 años"
+      },
+      {
+        "campo": "formas",
         "pt": "Plataformas costeiras de abrasão, pavimentos graníticos e blocos em bola",
         "en": "Wave-cut coastal platforms, granite pavements and rounded boulders",
-        "es": "Plataformas costeras de abrasión, pavimentos graníticos y bolos" }
+        "es": "Plataformas costeras de abrasión, pavimentos graníticos y bolos"
+      }
     ],
     "texto": {
       "pt": [
@@ -72,8 +196,15 @@
       "es": "Visítelo con marea baja y mar en calma: las rocas mojadas resbalan y las olas pueden sorprender. Es un área protegida: observe y fotografíe, pero no recoja rocas ni minerales."
     },
     "fontes": [
-      { "nome": "Geoparque Litoral de Viana do Castelo – Pavimentos Graníticos da Gatenha", "url": "https://geoparquelitoralviana.pt/en/explore/pavimentos-graniticos-da-gatenha/" },
-      { "nome": "Câmara Municipal de Viana do Castelo – Memória descritiva dos geossítios", "url": "https://www.cm-viana-castelo.pt/wp-content/uploads/2023/01/memoria_descritiva_2_fase.pdf" }
+      {
+        "nome": "Geoparque Litoral de Viana do Castelo – Pavimentos Graníticos da Gatenha",
+        "url": "https://geoparquelitoralviana.pt/en/explore/pavimentos-graniticos-da-gatenha/"
+      },
+      {
+        "nome": "Câmara Municipal de Viana do Castelo – Memória descritiva dos geossítios",
+        "url": "https://www.cm-viana-castelo.pt/wp-content/uploads/2023/01/memoria_descritiva_2_fase.pdf"
+      }
     ],
-    "fotos": [] }
+    "fotos": []
+  }
 ]
