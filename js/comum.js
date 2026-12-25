@@ -33,6 +33,9 @@ window.goatcounter = {
   document.head.appendChild(s);
 })();
 
+// Ficheiro PDF para descarregar (na raiz do repositório)
+const PDF_URL = 'geoCaminho.pdf';
+
 // Páginas do grupo Geologia no menu (para acrescentar uma página, juntar uma linha aqui)
 const PAGINAS_GEOLOGIA = [
   { url: 'eras.html', titulo: { pt: 'Eras Geológicas', en: 'Geological Eras', es: 'Eras Geológicas' } }
@@ -77,6 +80,7 @@ const TEXTOS = {
     copiarLink: 'Copiar link',
     linkCopiado: 'Link copiado!',
     fechar: 'Fechar',
+    descarregarPdf: 'Descarregar o guia (PDF)',
     opiniao: 'Dê a sua opinião',
     opiniaoIntro: 'Obrigado por usar o geoCaminho! Leva menos de um minuto e as respostas são anónimas.',
     pergInteresse: 'Achou o geoCaminho interessante?',
@@ -137,6 +141,7 @@ const TEXTOS = {
     copiarLink: 'Copy link',
     linkCopiado: 'Link copied!',
     fechar: 'Close',
+    descarregarPdf: 'Download the guide (PDF)',
     opiniao: 'Give your opinion',
     opiniaoIntro: 'Thank you for using geoCaminho! It takes less than a minute and answers are anonymous.',
     pergInteresse: 'Did you find geoCaminho interesting?',
@@ -197,6 +202,7 @@ const TEXTOS = {
     copiarLink: 'Copiar enlace',
     linkCopiado: '¡Enlace copiado!',
     fechar: 'Cerrar',
+    descarregarPdf: 'Descargar la guía (PDF)',
     opiniao: 'Dé su opinión',
     opiniaoIntro: '¡Gracias por usar geoCaminho! Lleva menos de un minuto y las respuestas son anónimas.',
     pergInteresse: '¿Le ha parecido interesante geoCaminho?',
@@ -345,6 +351,7 @@ function criaMenu() {
       '<h2>' + t('geologia') + '</h2>' +
       geologia +
       '<hr>' +
+      '<a href="' + PDF_URL + '" download>&#128196; ' + t('descarregarPdf') + '</a>' +
       '<a href="opiniao.html">' + t('opiniao') + '</a>' +
       '<a href="#" id="menuPartilhar">' + t('partilharSite') + '</a>' +
     '</nav>');
