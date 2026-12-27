@@ -12,7 +12,7 @@ document.head.insertAdjacentHTML('beforeend',
   '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.9.0/css/flag-icons.min.css">');
 
 // Endereço público do site (mudar aqui se o site passar para outro endereço)
-const SITE_URL = 'https://jsanchogithub.github.io/geo-caminho/';
+const SITE_URL = 'https://geocaminho.pt/';
 
 // Contagem de visitas com o GoatCounter (sem cookies, sem dados pessoais)
 // Painel: https://geocaminho.goatcounter.com
@@ -32,6 +32,10 @@ window.goatcounter = {
   s.setAttribute('data-goatcounter', 'https://geocaminho.goatcounter.com/count');
   document.head.appendChild(s);
 })();
+
+// Aviso de site em construção: aparece ao abrir o site e volta a aparecer
+// só depois de passarem MINUTOS minutos. Para desligar, pôr ativo: false.
+const AVISO_CONSTRUCAO = { ativo: true, minutos: 30 };
 
 // Ficheiro PDF para descarregar (na raiz do repositório)
 const PDF_URL = 'geoCaminho.pdf';
@@ -99,6 +103,9 @@ const TEXTOS = {
     pelocaminho: '{d} km pelo caminho',
     maisDesvio: '+ {a} km de desvio',
     semMaisLocais: 'Não há mais locais de geologia até ao fim do caminho.',
+    construcaoTitulo: 'Site em construção',
+    construcaoTexto: 'O geoCaminho ainda está em construção. Data prevista de lançamento: 1 de abril de 2027.',
+    entendi: 'Entendi',
     sobreTitulo: 'Sobre o geoCaminho',
     privacidade: 'Para saber quantas pessoas visitam o site, o geoCaminho usa o GoatCounter, um contador de visitas que não usa cookies nem recolhe dados pessoais.',
     sobreTexto: 'O geoCaminho dá a conhecer aos peregrinos do Caminho Português de Santiago os aspetos geológicos que encontram pelo caminho: rochas, paisagens e materiais de construção. Toque num ponto do mapa para ver fotografias e uma breve explicação.'
@@ -160,6 +167,9 @@ const TEXTOS = {
     pelocaminho: '{d} km along the Way',
     maisDesvio: '+ {a} km detour',
     semMaisLocais: 'There are no more geology places before the end of the Way.',
+    construcaoTitulo: 'Site under construction',
+    construcaoTexto: 'geoCaminho is still under construction. Planned release date: 1 April 2027.',
+    entendi: 'Got it',
     sobreTitulo: 'About geoCaminho',
     privacidade: 'To know how many people visit the site, geoCaminho uses GoatCounter, a visit counter that uses no cookies and collects no personal data.',
     sobreTexto: 'geoCaminho shows pilgrims on the Portuguese Way of St. James the geology they meet along the route: rocks, landscapes and building materials. Tap a point on the map to see photos and a short explanation.'
@@ -221,6 +231,9 @@ const TEXTOS = {
     pelocaminho: '{d} km por el Camino',
     maisDesvio: '+ {a} km de desvío',
     semMaisLocais: 'No hay más lugares de geología hasta el final del Camino.',
+    construcaoTitulo: 'Sitio en construcción',
+    construcaoTexto: 'geoCaminho todavía está en construcción. Fecha prevista de lanzamiento: 1 de abril de 2027.',
+    entendi: 'Entendido',
     sobreTitulo: 'Sobre geoCaminho',
     privacidade: 'Para saber cuántas personas visitan el sitio, geoCaminho usa GoatCounter, un contador de visitas que no usa cookies ni recoge datos personales.',
     sobreTexto: 'geoCaminho da a conocer a los peregrinos del Camino Portugués de Santiago los aspectos geológicos que encuentran por el camino: rocas, paisajes y materiales de construcción. Toque un punto del mapa para ver fotografías y una breve explicación.'
@@ -392,8 +405,30 @@ function criaMenu() {
     if (e.key === 'Escape') {
       abre(false); abreLinguas(false);
       const j = document.getElementById('janelaPartilha'); if (j) j.remove();
+      const a = document.getElementById('janelaAviso'); if (a) a.remove();
     }
   });
 }
 
+// Mostra o aviso de site em construção, no máximo uma vez em cada AVISO_CONSTRUCAO.minutos
+function avisoConstrucao() {
+  if (!AVISO_CONSTRUCAO.ativo) return;
+  const agora = Date.now();
+  let ultimo = 0;
+  try { ultimo = Number(localStorage.getItem('avisoConstrucao')) || 0; } catch (e) {}
+  if (agora - ultimo < AVISO_CONSTRUCAO.minutos * 60000) return;
+  try { localStorage.setItem('avisoConstrucao', String(agora)); } catch (e) {}
+  document.body.insertAdjacentHTML('beforeend',
+    '<div class="janela-fundo" id="janelaAviso"><div class="janela" role="dialog" aria-label="' + t('construcaoTitulo') + '">' +
+      '<h2>&#128679; ' + t('construcaoTitulo') + '</h2>' +
+      '<p>' + t('construcaoTexto') + '</p>' +
+      '<button type="button" class="botao" id="fecharAviso">' + t('entendi') + '</button>' +
+    '</div></div>');
+  const janela = document.getElementById('janelaAviso');
+  const fecha = () => janela.remove();
+  document.getElementById('fecharAviso').addEventListener('click', fecha);
+  janela.addEventListener('click', e => { if (e.target === janela) fecha(); });
+}
+
 criaMenu();
+avisoConstrucao();
