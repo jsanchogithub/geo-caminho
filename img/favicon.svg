@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- geoCaminho: estratos de rocha + seta amarela do Caminho -->
+  <defs><clipPath id="c"><rect width="64" height="64" rx="12"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="64" height="64" fill="#5b4636"/>
+    <path d="M0 40 Q16 35 32 39 T64 37 V64 H0Z" fill="#f3e6c4"/>
+    <path d="M0 48 Q16 43 32 47 T64 45 V64 H0Z" fill="#d9a441"/>
+    <path d="M0 56 Q16 51 32 55 T64 53 V64 H0Z" fill="#b5532f"/>
+  </g>
+  <path d="M9 17 H34 V7 L56 22 L34 37 V27 H9Z" fill="#f5c400"/>
+</svg>
